@@ -1,10 +1,14 @@
-function Home() {
+import { useParams } from 'react-router-dom';
+
+function  SoftwareDetails() {
+    const {slug} = useParams();
+
     return (
         <section>
-            <h1>Home Page</h1>
-            <p>Welcome to Dennis  Njoroge's digital headquarters!</p>
+            <h1>Software details</h1>
+            <p>Application Identifier: {slug}</p>
         </section>
     );
 };
 
-export default Home;
+export default SoftwareDetails;
