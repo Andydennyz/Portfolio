@@ -1,28 +1,16 @@
 import React from 'react';
+//React DOM provides the functionality required to render React components into the browser DOM.
 import ReactDOM from 'react-dom/client';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
-import './App.css';
-import './App.tsx';
+import App from './App';
 
-function App() {
-  return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Navigate to="/dashboard" replace />} />
-        <Route path="/dashboard" element={<main><h1>Dashboard</h1></main>} />
-        <Route path="/projects" element={<main><h1>Projects</h1></main>} />
-        <Route path="/tasks" element={<main><h1>Tasks</h1></main>} />
-        <Route path="/team" element={<main><h1>Team</h1></main>} />
-        <Route path="*" element={<Navigate to="/dashboard" replace />} />
-      </Routes>
-    </BrowserRouter>
-  );
-}
-
-ReactDOM.createRoot(document.getElementById('root')!).render(
+//This initializes React's rendering environment.
+ReactDOM.createRoot(
+  //This retrieves the element we created in index.html
+  document.getElementById('root')!
+).render(
+  //enables additional development checks that help identify potential problems in our React components.
+  ////This tells React to render our main application component.
   <React.StrictMode>
     <App />
-  </React.StrictMode>,
+  </React.StrictMode>
 );
-
-export default App;

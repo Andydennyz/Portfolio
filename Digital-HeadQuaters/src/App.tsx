@@ -1,78 +1,53 @@
-import { useState } from "react";
-export default function App() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+import {
+  BrowserRouter,
+  Routes,
+  Route
+} from 'react-router-dom';
 
+import './App.css';
+
+function Home() {
+  return <h1>Home Page</h1>;
+}
+
+function About() {
+  return <h1>About Page</h1>;
+}
+
+function Projects() {
+  return <h1>Projects Page</h1>;
+}
+
+function Contact() {
+  return <h1>Contact Page</h1>;
+}
+
+function NotFound() {
+  return <h1>404 - Page Not Found</h1>;
+}
+//BrowserRouter provides routing functionality to our application.
+//Routes determines which route should render.
+//Route connects a URL to a React component.
+function App() {
   return (
-    <main className="app-shell">
-      <header className="topbar">
-        <a className="brand" href="#top" aria-label="Digital Headquarters home">
-          Digital Headquarters
-        </a>
+    <BrowserRouter>
 
-        <button
-          className="menu-button"
-          type="button"
-          aria-expanded={isMenuOpen}
-          aria-controls="primary-navigation"
-          onClick={() => setIsMenuOpen((open) => !open)}
-        >
-          Menu
-        </button>
+      <Routes>
 
-        <nav
-          id="primary-navigation"
-          className={isMenuOpen ? "navigation navigation--open" : "navigation"}
-          aria-label="Primary navigation"
-        >
-          <a href="#overview">Overview</a>
-          <a href="#projects">Projects</a>
-          <a href="#contact">Contact</a>
-        </nav>
-      </header>
+        <Route path="/" element={<Home />} />
 
-      <section id="top" className="hero">
-        <p className="eyebrow">Digital Headquarters</p>
-        <h1>Building better digital experiences.</h1>
-        <p className="hero-copy">
-          A central place for ideas, projects, and work that moves businesses forward.
-        </p>
-        <a className="primary-action" href="#projects">
-          View projects
-        </a>
-      </section>
+        <Route path="/about" element={<About />} />
 
-      <section id="overview" className="section">
-        <h2>Overview</h2>
-        <p>
-          Welcome to the headquarters. Explore current work, services, and ways to
-          collaborate.
-        </p>
-      </section>
+        <Route path="/projects" element={<Projects />} />
 
-      <section id="projects" className="section">
-        <h2>Projects</h2>
-        <div className="project-grid">
-          <article className="project-card">
-            <h3>Portfolio</h3>
-            <p>Selected work and case studies.</p>
-          </article>
-          <article className="project-card">
-            <h3>Digital Products</h3>
-            <p>Websites and applications designed for real users.</p>
-          </article>
-          <article className="project-card">
-            <h3>Creative Work</h3>
-            <p>Design experiments and visual concepts.</p>
-          </article>
-        </div>
-      </section>
+        <Route path="/contact" element={<Contact />} />
 
-      <section id="contact" className="section contact">
-        <h2>Start a conversation</h2>
-        <a className="primary-action" href="mailto:hello@example.com">
-          Get in touch
-        </a>
-      </section>
-    </main>
+        <Route path="*" element={<NotFound />} />
+
+      </Routes>
+
+    </BrowserRouter>
   );
 }
+
+export default App;
