@@ -1,7 +1,6 @@
 import { NavLink } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { FaGithub as Github } from 'react-icons/fa';
-import './Navbar.css';
 const Navbar = () => {
 
   return (
@@ -12,9 +11,9 @@ const Navbar = () => {
 
       <NavLink to="/" className="brand">
 
-        <span>DN.</span>
+        <span>DN</span>
 
-        <small>DENNIS NJOROGE</small>
+        <small>Dennis Njoroge</small>
 
       </NavLink>
 
