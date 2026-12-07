@@ -1,8 +1,7 @@
 import React from 'react';
 //React DOM provides the functionality required to render React components into the browser DOM.
 import ReactDOM from 'react-dom/client';
-import App from './App';
-
+import App from './App.tsx';
 //This initializes React's rendering environment.
 ReactDOM.createRoot(
   //This retrieves the element we created in index.html

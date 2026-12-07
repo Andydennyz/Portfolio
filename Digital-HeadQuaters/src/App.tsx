@@ -4,73 +4,58 @@ import {
   Route
 } from 'react-router-dom';
 
+//Layout component that wraps around the main content of the application.
 import MainLayout from './components/layout/MainLayout';
+
+//Main pages.
+import Home from './pages/Home';
+import About from './pages/About';
+import Skills from './pages/Skills';
+
+//Projects.
+import Projects from './pages/Projects';
+import Software from './pages/Software';
+import Infrastructure from './pages/Infrastructure';
+import Blog from './pages/Blog';
+import Contact from './pages/Contact';
+import NotFound from './pages/NotFound';
+
+//Dynamic pages.
+import SoftwareDetails from './pages/software-details/SoftwareDetails';
+import ProjectDetails from './pages/project-details/ProjectDetails';
 
 import './App.css';
 
-
-// Temporary page components
-
-const Home = () => <h1>Home Page</h1>;
-
-const About = () => <h1>About Page</h1>;
-
-const Skills = () => <h1>Skills Page</h1>;
-
-const Projects = () => <h1>Projects Page</h1>;
-
-const Software = () => <h1>Software Library</h1>;
-
-const Infrastructure = () => <h1>Infrastructure</h1>;
-
-const Blog = () => <h1>Blog</h1>;
-
-const Contact = () => <h1>Contact Page</h1>;
-
-const NotFound = () => <h1>404 - Page Not Found</h1>;
-
-
 function App() {
-
   return (
-
     <BrowserRouter>
-
       <Routes>
-
-        {/* Shared application layout */}
-
+        {/* Public pages */}
         <Route path="/" element={<MainLayout />}>
-
+          {/* Main pages */}
           <Route index element={<Home />} />
-
           <Route path="about" element={<About />} />
-
           <Route path="skills" element={<Skills />} />
 
+          {/* Projects */}
           <Route path="projects" element={<Projects />} />
+          <Route path="project/:slug" element={<ProjectDetails />} />
 
+          {/* Software */}
           <Route path="software" element={<Software />} />
+          <Route path="software/:slug" element={<SoftwareDetails />} />
 
+          {/* Other pages */}
           <Route path="infrastructure" element={<Infrastructure />} />
-
           <Route path="blog" element={<Blog />} />
-
           <Route path="contact" element={<Contact />} />
 
+          {/* 404 fallback */}
+          <Route path="*" element={<NotFound />} />
         </Route>
-
-
-        {/* 404 */}
-
-        <Route path="*" element={<NotFound />} />
-
       </Routes>
-
     </BrowserRouter>
-
   );
-
 }
 
 export default App;
