@@ -1,6 +1,7 @@
 import { NavLink } from 'react-router-dom';
-import { Github, ArrowUpRight } from 'lucide-react';
-
+import { ArrowUpRight } from 'lucide-react';
+import { FaGithub as Github } from 'react-icons/fa';
+import './Navbar.css';
 const Navbar = () => {
 
   return (
