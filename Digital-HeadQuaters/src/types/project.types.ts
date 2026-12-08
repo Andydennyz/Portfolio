@@ -1,3 +1,4 @@
+// project data architecture.
 export type ProjectStatus = 
 | 'live'
 | 'in-development'
