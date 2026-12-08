@@ -1,5 +1,5 @@
+// Project registry.
 import type { Project } from '../types/project.types';
-
 export const projects: Project[] = [
     //==================================
     //Project 1 .Astrid Downloader / Media Dock
